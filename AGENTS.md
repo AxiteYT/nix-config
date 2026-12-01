@@ -2,7 +2,7 @@
 
 ## Purpose and source of truth
 
-This repository is a personal, flake-based Nix configuration for three NixOS
+This repository is a personal, flake-based Nix configuration for four NixOS
 machines. `flake.nix` defines the inputs, outputs,
 host composition, formatter, and installer ISO. `flake.lock` is generated pin
 state; change it through Nix commands, never by hand.
@@ -78,8 +78,9 @@ These instructions cover the whole repository.
 | `nixosConfigurations.axnix`  | `x86_64-linux` | Main AMD/Hyprland workstation. Common + desktop profile + `systems/axnix` + Stylix + Disko on `/dev/nvme0n1` + Home Manager `home/axite.nix`. Imports AMD, Keychron, OpenRazer, and Steam; the desktop profile imports Flatpak and Hyprland. |
 | `nixosConfigurations.besta`  | `x86_64-linux` | QEMU Servarr host at `10.10.30.85`. Common + server profile + `systems/besta` + Disko. Imports the Baitai NFS mount and the aggregate Servarr/qBittorrent stack.                                                                             |
 | `nixosConfigurations.baitai` | `x86_64-linux` | QEMU media host at `10.10.30.77`. Common + server profile + `systems/baitai` + Disko. Runs Jellyfin with Intel graphics and the Baitai NFS mount.                                                                                            |
+| `nixosConfigurations.helpanto` | `x86_64-linux` | QEMU OpenClaw assistant host at `10.10.30.150`. Common + server profile + `systems/helpanto` + Disko. |
 
-All NixOS hosts inherit `systems/common/default.nix`. `besta` and `baitai` also
+All NixOS hosts inherit `systems/common/default.nix`. The three servers also
 inherit `systems/server/default.nix`, which selects QEMU guest support, static
 network defaults, serial console output, and SOPS decryption through the SSH
 host key.
@@ -167,6 +168,11 @@ Importing one enables its configuration; removing its import disables it.
 
 ## Server service structure
 
+- `modules/openclaw/` uses the upstream `nix-openclaw` gateway package and NixOS
+  module on `helpanto` (Esperanto for “helper”). The gateway listens on loopback.
+  Forward the dashboard with `ssh -NT -L 18789:127.0.0.1:18789 root@10.10.30.150`,
+  then open `http://127.0.0.1:18789`. The first service start creates the
+  private token at `/var/lib/openclaw/gateway-token` on the VM.
 - `modules/servarr/default.nix` is an aggregate module for qBittorrent, Bazarr,
   Flaresolverr, Prowlarr, Radarr, Recyclarr, Seerr, and Sonarr. It also
   creates the shared `servarr` group.

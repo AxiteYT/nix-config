@@ -47,6 +47,14 @@
       url = "github:ipeglin/artcraft-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-openclaw = {
+      url = "github:openclaw/nix-openclaw";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+      inputs.home-manager.follows = "home-manager";
+      inputs.nix-openclaw-tools.inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -154,6 +162,17 @@
 
       # Systems
       nixosConfigurations = {
+        helpanto = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            ./systems/common
+            ./systems/server
+            ./systems/helpanto
+            disko.nixosModules.disko
+            ./hardware/disk-config
+          ];
+          specialArgs = { inherit self inputs; };
+        };
         axnix = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           modules = [
