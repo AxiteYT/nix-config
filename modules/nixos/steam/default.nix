@@ -3,7 +3,21 @@
   programs = {
     steam = {
       enable = true;
-      protontricks.enable = true;
+      protontricks = {
+        enable = true;
+        # Keep the generated xdg-user-dir fixture POSIX-compatible so the
+        # Flatpak test also runs when the builder uses Dash.
+        package = lib.makeOverridable (
+          args:
+          (pkgs.protontricks.override args).overridePythonAttrs (old: {
+            preCheck = (old.preCheck or "") + ''
+              substituteInPlace tests/conftest.py \
+                --replace-fail 'if [[ "$1" == "PICTURES" ]]; then' 'if [ "$1" = "PICTURES" ]; then' \
+                --replace-fail 'elif [[ "$1" == "DOWNLOAD" ]]; then' 'elif [ "$1" = "DOWNLOAD" ]; then'
+            '';
+          })
+        ) { };
+      };
       gamescopeSession.enable = true;
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
