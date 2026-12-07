@@ -61,7 +61,7 @@ in
     gparted
     handbrake
     input-remapper
-    inputs.hytale-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
+    (callPackage ../../pkgs/hytale-launcher { upstream = inputs.hytale-launcher; })
     mcp-nixos
     jellyfin-desktop
     qdirstat
