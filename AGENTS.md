@@ -4,10 +4,11 @@
 
 This repository is a personal, flake-based Nix configuration for four NixOS
 machines. `flake.nix` defines the inputs, outputs,
-host composition, formatter, and installer ISO. `flake.lock` is generated pin
+and loads flake-parts. Host composition is in `flake-parts/hosts.nix`;
+checks and the ISO have separate flake-parts modules. `flake.lock` is generated pin
 state; change it through Nix commands, never by hand.
 
-There is no separate README or development shell. `.github/workflows/validate.yml`
+See `README.md` for the repository map and build commands. `.github/workflows/validate.yml`
 runs the flake checks on pushes and pull requests, with manual dispatch also
 available. Checks evaluate every host and the installer ISO, check formatting,
 test qBittorrent startup and Wofi CSS, validate OpenRGB detector settings, and
@@ -23,9 +24,9 @@ These instructions cover the whole repository.
 - Do not run `nixos-rebuild switch`, Disko install or
   format operations, secret re-encryption, or broad flake updates unless the
   user explicitly asks for the corresponding state change.
-- `hardware/disk-config/default.nix` describes a destructive whole-disk GPT
-  layout. Its default target is `/dev/sda`; `axnix` overrides it to
-  `/dev/nvme0n1`. Never infer that either target is correct for a live machine.
+- `modules/nixos/hardware/disk-config/default.nix` describes a destructive whole-disk GPT
+  layout. Each host explicitly declares its target. Never infer that a
+  declared target is correct for a live machine.
 - Do not change any `system.stateVersion` or `home.stateVersion` merely to match
   the current release. These are compatibility contracts, not package-channel
   selectors.
@@ -46,22 +47,18 @@ These instructions cover the whole repository.
 
 - `nixpkgs` follows `nixos-unstable` and is the default package set.
 - `nixpkgs-stable` follows `nixos-25.11`. Import it explicitly when a package
-  must be pinned to stable; `systems/axnix/default.nix` calls that package set
+  must be pinned to stable; `hosts/axnix/default.nix` calls that package set
   `pkgsStable` and currently uses it for LibreOffice and RPCS3.
 - Disko, Home Manager, SOPS-Nix, Stylix, and MCP-NixOS follow the primary
   `nixpkgs` input where configured. The Hytale launcher is an additional input.
-- `specialArgs = { inherit self inputs; };` makes the flake source and all
-  inputs available to host modules. Existing modules commonly import
-  repository paths as `(self + /path)` and use relative imports for sibling
-  files. Because `self` is a Git-flake snapshot, a newly created imported file
-  is invisible to normal `.#...` evaluation until Git tracks it.
-- `flake-utils.lib.eachSystem` explicitly targets only `x86_64-linux`, the
-  platform of every deployed host. It publishes the treefmt formatter, checks,
-  `packages.axnix`, and `packages.bootable-iso`.
+- Hosts receive `inputs` through NixOS `specialArgs`. Relative paths locate
+  checked-in files. Stage new files before evaluating a Git flake.
+- flake-parts `perSystem` publishes the formatter, checks, `packages.axnix`,
+  and `packages.bootable-iso` for `x86_64-linux`.
 - The installer ISO uses the stable NixOS module set but deliberately selects
   `linuxPackages_latest` from the primary package set and removes ZFS from its
   supported filesystems.
-- `systems/common/default.nix` enables unfree packages and defines the shared
+- `profiles/common.nix` enables unfree packages and defines the shared
   overlay. The overlay exposes the local `social-stream-ninja` package. It affects NixOS
   hosts only, not the ISO or the separately imported stable package set.
   OBS uses `pkgs.obs-studio-plugins.obs-aitum-multistream` from unstable.
@@ -75,47 +72,45 @@ These instructions cover the whole repository.
 
 | Flake output                 | Platform       | Role and important composition                                                                                                                                                                                                               |
 | ---------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `nixosConfigurations.axnix`  | `x86_64-linux` | Main AMD/Hyprland workstation. Common + desktop profile + `systems/axnix` + Stylix + Disko on `/dev/nvme0n1` + Home Manager `home/axite.nix`. Imports AMD, Keychron, OpenRazer, and Steam; the desktop profile imports Flatpak and Hyprland. |
-| `nixosConfigurations.besta`  | `x86_64-linux` | QEMU Servarr host at `10.10.30.85`. Common + server profile + `systems/besta` + Disko. Imports the Baitai NFS mount and the aggregate Servarr/qBittorrent stack.                                                                             |
-| `nixosConfigurations.baitai` | `x86_64-linux` | QEMU media host at `10.10.30.77`. Common + server profile + `systems/baitai` + Disko. Runs Jellyfin with Intel graphics and the Baitai NFS mount.                                                                                            |
-| `nixosConfigurations.helpanto` | `x86_64-linux` | QEMU OpenClaw assistant host at `10.10.30.150`. Common + server profile + `systems/helpanto` + Disko. |
+| `nixosConfigurations.axnix`  | `x86_64-linux` | Main AMD/Hyprland workstation. Common + desktop profile + `hosts/axnix` + Stylix + Disko on `/dev/nvme0n1` + Home Manager `hosts/axnix/home.nix`. Imports AMD, Keychron, OpenRazer, and Steam; the desktop profile imports Flatpak and Hyprland. |
+| `nixosConfigurations.besta`  | `x86_64-linux` | QEMU Servarr host at `10.10.30.85`. Common + server profile + `hosts/besta` + Disko. Imports the Baitai NFS mount and the aggregate Servarr/qBittorrent stack.                                                                             |
+| `nixosConfigurations.baitai` | `x86_64-linux` | QEMU media host at `10.10.30.77`. Common + server profile + `hosts/baitai` + Disko. Runs Jellyfin with Intel graphics and the Baitai NFS mount.                                                                                            |
+| `nixosConfigurations.helpanto` | `x86_64-linux` | QEMU OpenClaw assistant host at `10.10.30.150`. Common + server profile + `hosts/helpanto` + Disko. |
 
-All NixOS hosts inherit `systems/common/default.nix`. The three servers also
-inherit `systems/server/default.nix`, which selects QEMU guest support, static
+All NixOS hosts inherit `profiles/common.nix`. The three servers also
+inherit `profiles/server.nix`, which selects QEMU guest support, static
 network defaults, serial console output, and SOPS decryption through the SSH
 host key.
 
 ## Directory responsibilities
 
-- `systems/common/`: policy shared by every NixOS host: package policy and
+- `profiles/common.nix`: policy shared by every NixOS host: package policy and
   overlay, SOPS, SSH, user `axite`, timezone/domain, firmware, garbage
   collection, baseline packages, and latest-kernel default.
-- `systems/server/`: shared QEMU server behavior. Keep machine-specific
+- `profiles/server.nix`: shared QEMU server behavior. Keep machine-specific
   services and addresses in the relevant host directory.
-- `systems/desktop/`: shared desktop packages, Stylix palette/fonts/cursor,
+- `profiles/desktop.nix`: shared desktop packages, Stylix palette/fonts/cursor,
   Qt environment, Home Manager backup policy, PipeWire, and Bluetooth. The
-  profile imports the Flatpak and Hyprland modules. Host composition still
-  supplies the Stylix and Home Manager NixOS modules in `flake.nix`.
-- `systems/<host>/`: host imports, packages, hardware/session choices,
+  flake-parts desktop feature imports Flatpak, Hyprland, Stylix and Home Manager.
+- `hosts/<host>/`: host imports, packages, hardware/session choices,
   networking, and state version. Desktop Home Manager profiles are wired here.
-- `systems/common/mounts/`: deployment-specific local/NFS mounts. Several
+- `modules/nixos/media/`: deployment-specific local/NFS mounts. Several
   media services require `/media/Baitai`, so mount changes affect their systemd
   ordering and runtime access. The share source is `10.10.40.10`, which is not
   the `baitai` host address (`10.10.30.77`).
-- `hardware/`: reusable device or platform fragments. Disko is separate from
+- `modules/nixos/hardware/`: reusable device or platform fragments. Disko is separate from
   ordinary driver fragments because it defines storage layout and bootloader
   behavior.
-- `modules/`: reusable NixOS service/feature modules, except
-  `modules/hyprland/swaync`, which is imported from the `axnix` Home Manager
-  profile and uses Home Manager's `services.swaync` option.
-- `home/`: Home Manager profiles and reusable user modules. Put managed
+- `modules/nixos/` holds reusable system features and services. Home Manager
+  modules such as SwayNC live under `modules/home/`.
+- `modules/home/`: Home Manager profiles and reusable user modules. Put managed
   dotfiles and user-scoped programs here, not in `environment.systemPackages`.
-- `home/hyprland/config.nix`: shared generated Hyprland Lua modules.
-  `home/hyprland/axite.nix` supplies workstation monitor geometry and autostarts.
-  `mkLuaFiles` combines the monitor module with shared modules for Home Manager's
-  `extraLuaFiles`; Home Manager generates `hyprland.lua` and loads them from
+- `modules/home/hyprland/config.nix`: shared generated Hyprland Lua modules.
+  `hosts/axnix/hyprland.nix` supplies workstation monitor geometry and autostarts.
+  Home Manager merges the shared and host-specific `extraLuaFiles`,
+  generates `hyprland.lua` and loads the fragments from
   `~/.config/hypr`.
-- `home/zsh/p10k.nix`: an opaque, base64-backed generated Powerlevel10k
+- `modules/home/zsh/p10k.nix`: an opaque, base64-backed generated Powerlevel10k
   artifact. Avoid reformatting its payload or making casual inline edits;
   regenerate it deliberately when prompt behavior changes.
 - `pkgs/`: local package expressions consumed through the common overlay.
@@ -135,31 +130,30 @@ Importing one enables its configuration; removing its import disables it.
 
 ## Desktop and Home Manager structure
 
-- `modules/hyprland/default.nix` provides system-level Hyprland, greetd, fonts,
+- `modules/nixos/hyprland/default.nix` provides system-level Hyprland, greetd, fonts,
   Nautilus integration, a Waybar audio/Bluetooth helper, and supporting
   packages. The desktop profile imports it alongside `modules/flatpak` for
   portal and Flatpak configuration.
 - Stylix is enabled by the desktop profile using One Dark and supplies palette/font
   values consumed by Home Manager modules such as Waybar, Wofi, Wleave, Satty,
   VSCodium, and Hyprland.
-- `systems/axnix/openrgb.nix` manages internal lighting with an explicit detector
+- `hosts/axnix/openrgb.nix` manages internal lighting with an explicit detector
   allowlist, white RAM/motherboard/ARGB effects, GPU off, and an SDK shutdown
   command. Its server uses a fresh `/run/OpenRGB` configuration; user profiles
   remain separate. The 256-address ARGB range is controller capacity, not a
   measured fan LED count. A Corsair USB hub was not detected; a passive hub
   must be connected to a motherboard ARGB header and set to motherboard sync.
-- `home/axite.nix` is the workstation profile. Its import list is the clearest
+- `hosts/axnix/home.nix` is the workstation profile. Its import list is the clearest
   place to enable or disable a user feature.
-- Shared Hyprland behavior lives in `home/hyprland/config.nix`; monitor geometry
-  and application autostarts live in `home/hyprland/axite.nix`.
+- Shared Hyprland behavior lives in `modules/home/hyprland/config.nix`; monitor geometry
+  and application autostarts live in `hosts/axnix/hyprland.nix`.
 - NixOS-integrated Home Manager uses `backupFileExtension = "hm-bak"` and
   `overwriteBackup = true`, so activation may replace the previous backup.
 - Desktop packages are currently split between system package lists and Home
   Manager modules. Follow the established location for the feature being
   changed; avoid installing the same package in both scopes without a reason.
 - NixOS `specialArgs` do not automatically become Home Manager arguments. Wire
-  `home-manager.extraSpecialArgs` if a Linux Home Manager module needs `inputs`
-  or `self`.
+  `home-manager.extraSpecialArgs` if a Home Manager module needs `inputs`.
 - Shared Hyprland config invokes external commands. In particular,
   `brightnessctl` and `playerctl` are not currently provisioned directly.
   These bindings and the existing MIME associations were intentionally left
@@ -168,15 +162,15 @@ Importing one enables its configuration; removing its import disables it.
 
 ## Server service structure
 
-- `modules/openclaw/` uses the upstream `nix-openclaw` gateway package and NixOS
+- `modules/nixos/openclaw/` uses the upstream `nix-openclaw` gateway package and NixOS
   module on `helpanto` (Esperanto for “helper”). The gateway listens on loopback.
   Forward the dashboard with `ssh -NT -L 18789:127.0.0.1:18789 root@10.10.30.150`,
   then open `http://127.0.0.1:18789`. The first service start creates the
   private token at `/var/lib/openclaw/gateway-token` on the VM.
-- `modules/servarr/default.nix` is an aggregate module for qBittorrent, Bazarr,
+- `modules/nixos/servarr/default.nix` is an aggregate module for qBittorrent, Bazarr,
   Flaresolverr, Prowlarr, Radarr, Recyclarr, Seerr, and Sonarr. It also
   creates the shared `servarr` group.
-- `modules/qbittorrent/default.nix` injects SOPS values at service start and
+- `modules/nixos/qbittorrent/default.nix` injects SOPS values at service start and
   manages the companion `qui` service. Preserve secret ownership/modes,
   localhost binding assumptions, startup ordering, and state-directory
   hardening when changing it. Its pre-start customization assumes the first
@@ -199,14 +193,14 @@ Importing one enables its configuration; removing its import disables it.
 
 ## Where to make common changes
 
-- Add a package to every NixOS host: `systems/common/default.nix`.
-- Add shared desktop policy or baseline packages: `systems/desktop/default.nix`.
+- Add a package to every NixOS host: `profiles/common.nix`.
+- Add shared desktop policy or baseline packages: `profiles/desktop.nix`.
 - Add a package to one host: that host's `environment.systemPackages`.
-- Add a user program or dotfile: a module under `home/`, imported by the
+- Add a user program or dotfile: a module under `modules/home/`, imported by the
   intended Home Manager profile.
-- Add a reusable system service/feature: a module under `modules/`, then import
+- Add a reusable system service/feature: a module under `modules/nixos/`, then import
   it only from the intended host or aggregate module.
-- Add device support: a focused fragment under `hardware/`, imported by the
+- Add device support: a focused fragment under `modules/nixos/hardware/`, imported by the
   relevant host.
 - Add or change a flake input: edit `flake.nix`, update only the intended lock
   node when possible, and inspect both diffs.
@@ -285,13 +279,3 @@ sudo nixos-rebuild switch --flake .#<host>
 For a change to a shared module, evaluate every host that imports it. A
 successful evaluation checks module types and package resolution, but does not
 test boot, hardware, remote mounts, container pulls, or service credentials.
-
-## Current validation status
-
-As reviewed on 2026-09-27:
-
-- All three hosts (`axnix`, `besta`, and `baitai`) and the installer ISO evaluate.
-- Full flake checks pass on `x86_64-linux`, including the local OBS plugin,
-  qBittorrent failure cases, Wofi CSS parsing, and repository formatting.
-- Checks do not build full host closures or the ISO, activate configurations,
-  decrypt secrets, or exercise hardware and external services.

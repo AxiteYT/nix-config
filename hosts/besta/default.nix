@@ -1,0 +1,34 @@
+{ pkgs, ... }:
+{
+  imports = [
+    ./network-config.nix
+  ];
+
+  environment.systemPackages = [
+    (pkgs.ffmpeg-headless.override {
+      withUnfree = true;
+      withWhisper = false;
+    })
+  ];
+
+  # Add besta user
+  users.users.besta = {
+    isNormalUser = true;
+    home = "/home/besta";
+    description = "Besta User";
+    autoSubUidGidRange = true;
+    linger = true;
+    extraGroups = [
+      "networkmanager"
+      "servarr"
+      "wheel"
+    ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINMXEwWst3Kkag14hG+nCtiRX8KHcn6w/rUeZC5Ww7RU axite@axitemedia.com"
+    ];
+  };
+
+  disko.devices.disk.main.device = "/dev/sda";
+
+  system.stateVersion = "25.11";
+}

@@ -1,6 +1,6 @@
 { pkgs }:
 let
-  prepare = import ../modules/qbittorrent/pre-start.nix { inherit pkgs; };
+  prepare = import ../modules/nixos/qbittorrent/pre-start.nix { inherit pkgs; };
 in
 pkgs.runCommand "qbittorrent-pre-start-test" { } ''
   mkdir config

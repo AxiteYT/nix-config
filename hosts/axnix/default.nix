@@ -1,0 +1,199 @@
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
+let
+  pkgsStable = import inputs.nixpkgs-stable {
+    system = pkgs.stdenv.hostPlatform.system;
+    config = {
+      allowUnfree = true;
+      allowUnfreePredicate = _: true;
+    };
+  };
+in
+{
+  imports = [
+    ./openrgb.nix
+    ./kernel.nix
+    ./network-config.nix
+  ];
+
+  nixpkgs.overlays = [
+    inputs.mcp-nixos.overlays.default
+    (_: prev: {
+      /*
+        UDisks regenerates gtk-doc inputs during build/check. Running those
+        targets in parallel can remove udisks2-sections.txt while it is read.
+      */
+      udisks = prev.udisks.overrideAttrs {
+        enableParallelBuilding = false;
+      };
+    })
+  ];
+
+  # System Packages
+  environment.systemPackages = with pkgs; [
+    (pkgs.bottles.override { removeWarningPopup = true; })
+    blender
+    bolt-launcher
+    cifs-utils
+    codex
+    discord
+    discord-rpc
+    dolphin-emu
+    (pkgs.ffmpeg-full.override {
+      withUnfree = true;
+      withVaapi = true;
+      withDrm = true;
+      withAmf = true;
+      withOpencl = true;
+      withVulkan = true;
+    })
+    filezilla
+    flameshot
+    gh
+    gimp
+    git
+    github-desktop
+    glogg
+    gparted
+    handbrake
+    input-remapper
+    inputs.hytale-launcher.packages.${pkgs.stdenv.hostPlatform.system}.default
+    mcp-nixos
+    jellyfin-desktop
+    qdirstat
+    kdePackages.ark
+    killall
+    pkgsStable.libreoffice
+    lm_sensors
+    lmstudio
+    lutris
+    nexusmods-app-unfree
+    nixfmt
+    nixpkgs-fmt
+    nodejs
+    ntfs3g
+    obsidian
+    openresolv
+    p7zip
+    patchelf
+    piper
+    postman
+    powershell
+    prismlauncher
+    protonup-qt
+    remmina
+    pkgsStable.rpcs3
+    ryubing
+    spotify
+    social-stream-ninja
+    streamcontroller
+    stress-ng
+    unityhub
+    vim
+    vinegar
+    virt-viewer
+    wgnord
+    winetricks
+    wineWow64Packages.stable
+    wineWow64Packages.waylandFull
+    wireguard-tools
+    xemu
+    xdotool
+    xprop
+    xrandr
+    xwininfo
+    yad
+  ];
+
+  # Git
+  programs.git = {
+    enable = true;
+    lfs.enable = true;
+  };
+
+  # Thunderbird
+  programs.thunderbird = {
+    enable = true;
+  };
+
+  # OBS Config
+  programs.obs-studio = {
+    enable = true;
+    enableVirtualCamera = true;
+    package = pkgs.symlinkJoin {
+      name = "obs-studio-xwayland";
+      paths = [ pkgs.obs-studio ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/obs --set QT_QPA_PLATFORM xcb
+      '';
+    };
+    plugins = with pkgs.obs-studio-plugins; [
+      obs-aitum-multistream
+      obs-backgroundremoval
+      obs-gstreamer
+      obs-teleport
+      obs-vaapi
+      obs-vkcapture
+      wlrobs
+    ];
+  };
+
+  # nix-ld
+  programs.nix-ld = {
+    enable = true;
+  };
+
+  # Virtualisation
+  virtualisation = {
+    libvirtd = {
+      enable = true;
+      qemu.swtpm.enable = true;
+    };
+    spiceUSBRedirection.enable = true;
+  };
+  programs.virt-manager.enable = true;
+
+  # Syncthing
+  services.syncthing = {
+    enable = true;
+
+    user = "axite";
+    group = "users";
+
+    dataDir = "/home/axite/.local/state/syncthing";
+    configDir = "/home/axite/.config/syncthing";
+
+    openDefaultPorts = true;
+  };
+
+  # Enable ratbag daemon
+  services.ratbagd.enable = true;
+
+  # Enable GNOME Keyring
+  services.gnome.gnome-keyring.enable = true;
+
+  # Open Razer
+  users.users.axite.extraGroups = [ "openrazer" ];
+
+  # Performance
+  powerManagement.cpuFreqGovernor = "performance";
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 25;
+  };
+
+  services.scx-loader = {
+    enable = true;
+    config.default_sched = "scx_lavd";
+  };
+
+  disko.devices.disk.main.device = "/dev/nvme0n1";
+
+  system.stateVersion = "25.11";
+}
