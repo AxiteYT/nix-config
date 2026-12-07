@@ -124,6 +124,8 @@
 
                   # Ensure the ISO uses the newest available kernel
                   boot.kernelPackages = pkgs.linuxPackages_latest;
+                  # The 25.11 installer requests a SATA driver absent from the pinned kernel.
+                  boot.initrd.availableKernelModules.sata_inic162x = lib.mkForce false;
                   # Drop ZFS to avoid broken module on newest kernels
                   boot.supportedFilesystems = lib.mkForce [
                     "btrfs"
