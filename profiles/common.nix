@@ -55,10 +55,13 @@
     ghostty.terminfo
     home-manager
     htop
+    iperf3
     killall
     nh
     ookla-speedtest
     pciutils
+    rclone
+    rsync
     tmux
     tree
     unrar
