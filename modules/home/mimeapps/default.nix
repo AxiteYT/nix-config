@@ -96,7 +96,6 @@
       "x-scheme-handler/https" = [ "brave-browser.desktop" ];
       "x-scheme-handler/mailto" = [ "userapp-Thunderbird-GG4692.desktop" ];
       "x-scheme-handler/mid" = [ "userapp-Thunderbird-GG4692.desktop" ];
-      "x-scheme-handler/nxm" = [ "com.nexusmods.app.desktop" ];
       "x-scheme-handler/unknown" = [ "brave-browser.desktop" ];
       "x-scheme-handler/webcal" = [ "userapp-Thunderbird-7Y4AA3.desktop" ];
       "x-scheme-handler/webcals" = [ "userapp-Thunderbird-7Y4AA3.desktop" ];

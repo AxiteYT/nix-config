@@ -36,6 +36,7 @@ in
   # System Packages
   environment.systemPackages = with pkgs; [
     (pkgs.bottles.override { removeWarningPopup = true; })
+    amethyst-mod-manager
     blender
     bolt-launcher
     cifs-utils
@@ -71,7 +72,6 @@ in
     lm_sensors
     lmstudio
     lutris
-    nexusmods-app-unfree
     nixfmt
     nixpkgs-fmt
     nodejs

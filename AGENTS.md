@@ -62,9 +62,6 @@ These instructions cover the whole repository.
   overlay. The overlay exposes the local `social-stream-ninja` package. It affects NixOS
   hosts only, not the ISO or the separately imported stable package set.
   OBS uses `pkgs.obs-studio-plugins.obs-aitum-multistream` from unstable.
-- The common package policy permits the exact insecure package
-  `nexusmods-app-unfree-0.21.1`. Treat a version change as a security-policy
-  change, not just a package bump.
 - `pkgs/social-stream-ninja/default.nix` wraps the upstream Linux AppImage. Keep
   the version, release URL, and hash aligned and validate the desktop entry.
 
