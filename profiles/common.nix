@@ -48,6 +48,7 @@
     btop
     curl
     dig
+    dix
     dmidecode
     fastfetch
     gawk
