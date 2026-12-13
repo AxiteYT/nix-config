@@ -17,7 +17,7 @@
           hl.exec_cmd("streamcontroller -b")
           hl.exec_cmd("waybar")
           hl.exec_cmd("steam")
-          hl.exec_cmd("discord")
+          hl.exec_cmd("discord-phoenix")
       end)
     '';
   };

@@ -41,7 +41,9 @@ in
     bolt-launcher
     cifs-utils
     codex
-    discord
+    (callPackage (inputs.discord-phoenix-src + "/pkgs/by-name/di/discord-phoenix/package.nix") {
+      channel = "stable";
+    })
     discord-rpc
     dolphin-emu
     (pkgs.ffmpeg-full.override {
