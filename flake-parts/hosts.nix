@@ -26,6 +26,7 @@ in
       (hardware + /openrazer)
       nixos.steam
       nixos.artcraft
+      nixos.media-library
       nixos.disko
       {
         home-manager.users.axite.imports = [
