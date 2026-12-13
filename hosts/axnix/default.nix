@@ -63,6 +63,7 @@ in
     glogg
     gparted
     handbrake
+    inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop
     input-remapper
     (callPackage ../../pkgs/hytale-launcher { upstream = inputs.hytale-launcher; })
     mcp-nixos

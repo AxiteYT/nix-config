@@ -53,6 +53,13 @@
     # HytaleLauncherFlake
     hytale-launcher.url = "github:TNAZEP/HytaleLauncherFlake";
 
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+      # The Desktop build patches the patchelf version in Hermes's own nixpkgs pin.
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     # ArtCraft Adobe alternatives
     artcraft = {
       url = "github:ipeglin/artcraft-nix";
