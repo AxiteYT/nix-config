@@ -20,6 +20,9 @@
     overlays = [
       (final: _: {
         social-stream-ninja = final.callPackage ../pkgs/social-stream-ninja { };
+
+        # Use stable unar until GNUstep Base builds with Clang 23 on unstable.
+        unar = inputs.nixpkgs-stable.legacyPackages.${final.stdenv.hostPlatform.system}.unar;
       })
     ];
   };

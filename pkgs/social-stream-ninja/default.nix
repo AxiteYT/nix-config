@@ -6,10 +6,10 @@
 }:
 let
   pname = "social-stream-ninja";
-  version = "0.4.40";
+  version = "0.4.73";
   src = fetchurl {
     url = "https://github.com/steveseguin/social_stream/releases/download/v${version}/socialstreamninja_linux_v${version}_x86_64.AppImage";
-    hash = "sha256-QhGrUFi/lIdUaD2/sbs4jEZapizlHdgJsUD1eGg93t0=";
+    hash = "sha256-lb4QY4b/zZvnn0vR3BdIzBPV9Awx8PCXdakvWytKycA=";
   };
   extracted = appimageTools.extract { inherit pname version src; };
 in

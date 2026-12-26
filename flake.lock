@@ -116,17 +116,17 @@
     "discord-phoenix-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797066900,
-        "narHash": "sha256-d1BwTvIYiKL31RN4Us8J5LMQzuBpiXR5/m1YEpGEEf8=",
+        "lastModified": 1797732000,
+        "narHash": "sha256-YfMorzGeRgDjQ/jnOajMx3n5LJRRy3NhvLZ1Qbk630Y=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "11b9cf58693bd170ba52d0f7d85fac1e5908307f",
+        "rev": "dba26c616c812554497f4491104157cf53fcd6fb",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "11b9cf58693bd170ba52d0f7d85fac1e5908307f",
+        "rev": "dba26c616c812554497f4491104157cf53fcd6fb",
         "type": "github"
       }
     },
