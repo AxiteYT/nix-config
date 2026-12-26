@@ -1,5 +1,4 @@
+{ pkgs, ... }:
 {
-  imports = [ ../common.nix ];
-
-  programs.artcraft.apps = [ "pdfcraft" ];
+  environment.systemPackages = [ pkgs.pdfcraft ];
 }

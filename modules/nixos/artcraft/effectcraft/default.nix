@@ -1,5 +1,4 @@
+{ pkgs, ... }:
 {
-  imports = [ ../common.nix ];
-
-  programs.artcraft.apps = [ "effectcraft" ];
+  environment.systemPackages = [ pkgs.effectcraft ];
 }
