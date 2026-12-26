@@ -8,7 +8,7 @@
 
     # Use the Phoenix recipe from nixpkgs PR #600743 until it reaches unstable.
     discord-phoenix-src = {
-      url = "github:NixOS/nixpkgs/11b9cf58693bd170ba52d0f7d85fac1e5908307f";
+      url = "github:NixOS/nixpkgs/dba26c616c812554497f4491104157cf53fcd6fb";
       flake = false;
     };
 
