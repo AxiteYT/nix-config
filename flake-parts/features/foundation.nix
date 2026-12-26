@@ -7,6 +7,5 @@
       inputs.disko.nixosModules.disko
       ../../modules/nixos/hardware/disk-config
     ];
-    openclaw = ../../modules/nixos/openclaw;
   };
 }

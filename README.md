@@ -12,7 +12,6 @@ activate it. Reusable implementation belongs in `modules/nixos/`,
 | `axnix` | AMD desktop, Hyprland and Home Manager |
 | `baitai` | QEMU media server, Jellyfin with Intel QSV |
 | `besta` | QEMU media automation, Servarr and qBittorrent |
-| `helpanto` | QEMU assistant host, OpenClaw |
 
 Use the outer module's `config.flake.modules` to compose features at flake
 level; use NixOS or Home Manager `config` for the evaluated options of that
@@ -30,7 +29,7 @@ activate a system or install an image:
 ```sh
 nix flake check --all-systems --no-build --no-write-lock-file
 nix flake check --all-systems --no-write-lock-file --print-build-logs
-for host in axnix baitai besta helpanto; do
+for host in axnix baitai besta; do
   nix build --no-link --no-write-lock-file ".#nixosConfigurations.$host.config.system.build.toplevel" || exit
 done
 nix build --no-link --no-write-lock-file .#packages.x86_64-linux.bootable-iso

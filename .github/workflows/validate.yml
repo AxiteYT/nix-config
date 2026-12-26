@@ -42,8 +42,6 @@ jobs:
             attribute: nixosConfigurations.baitai.config.system.build.toplevel
           - target: besta
             attribute: nixosConfigurations.besta.config.system.build.toplevel
-          - target: helpanto
-            attribute: nixosConfigurations.helpanto.config.system.build.toplevel
           - target: installer ISO
             attribute: packages.x86_64-linux.bootable-iso
     steps:

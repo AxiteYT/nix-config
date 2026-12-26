@@ -54,12 +54,5 @@ in
       nixos.disko
       inputs.home-manager.nixosModules.home-manager
     ];
-    helpanto = [
-      nixos.common
-      nixos.server
-      ../hosts/helpanto
-      nixos.openclaw
-      nixos.disko
-    ];
   };
 }

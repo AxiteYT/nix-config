@@ -17,9 +17,6 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
-    # Used by nix-openclaw
-    flake-utils.url = "github:numtide/flake-utils";
-
     # Disko
     disko = {
       url = "github:nix-community/disko";
@@ -64,14 +61,6 @@
     artcraft = {
       url = "github:ipeglin/artcraft-nix";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nix-openclaw = {
-      url = "github:openclaw/nix-openclaw";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-utils.follows = "flake-utils";
-      inputs.home-manager.follows = "home-manager";
-      inputs.nix-openclaw-tools.inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
