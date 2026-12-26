@@ -62,7 +62,20 @@ in
     github-desktop
     glogg
     gparted
-    handbrake
+    # FFmpeg 8.1.4 already includes HandBrake's A26 subtitle fix.
+    (handbrake.overrideAttrs (old: {
+      buildInputs = map (
+        dep:
+        if dep == handbrake.ffmpeg-hb then
+          dep.overrideAttrs (ffmpeg: {
+            patches = builtins.filter (
+              patch: !(lib.hasPrefix "A26-avformat-movenc-" (baseNameOf (toString patch)))
+            ) ffmpeg.patches;
+          })
+        else
+          dep
+      ) old.buildInputs;
+    }))
     inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop
     input-remapper
     (callPackage ../../pkgs/hytale-launcher { upstream = inputs.hytale-launcher; })
