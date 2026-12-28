@@ -3,6 +3,14 @@
   programs = {
     steam = {
       enable = true;
+
+      # Enable OBS Game Capture for all Steam Vulkan and Proton games.
+      package = pkgs.steam.override {
+        extraEnv = {
+          OBS_VKCAPTURE = "1";
+        };
+      };
+
       protontricks = {
         enable = true;
         # Keep the generated xdg-user-dir fixture POSIX-compatible so the
