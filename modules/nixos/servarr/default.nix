@@ -2,6 +2,7 @@
   imports = [
     ../qbittorrent
     ./bazarr
+    ./books
     ./flaresolverr
     ./prowlarr
     ./radarr
