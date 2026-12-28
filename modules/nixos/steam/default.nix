@@ -4,10 +4,17 @@
     steam = {
       enable = true;
 
-      # Enable OBS Game Capture for all Steam Vulkan and Proton games.
       package = pkgs.steam.override {
         extraEnv = {
+          # Automatically enable OBS Vulkan game capture
           OBS_VKCAPTURE = "1";
+
+          # Performance monitoring, hidden by default
+          MANGOHUD = "1";
+          MANGOHUD_CONFIG = "no_display";
+
+          # Increase Mesa's shader cache capacity
+          MESA_SHADER_CACHE_MAX_SIZE = "10G";
         };
       };
 
