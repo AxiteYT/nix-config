@@ -11,7 +11,8 @@
 
           # Performance monitoring, hidden by default
           MANGOHUD = "1";
-          MANGOHUD_CONFIG = "no_display";
+          MANGOHUD_CONFIGFILE = "${./MangoHud.conf}";
+          VK_ADD_IMPLICIT_LAYER_PATH = lib.makeSearchPath "share/vulkan/implicit_layer.d" [
 
           # Increase Mesa's shader cache capacity
           MESA_SHADER_CACHE_MAX_SIZE = "10G";
