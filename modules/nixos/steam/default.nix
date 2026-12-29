@@ -6,13 +6,14 @@
 
       package = pkgs.steam.override {
         extraEnv = {
-          # Automatically enable OBS Vulkan game capture
+          # Capture the Vulkan frame before MangoHud draws the local overlay.
           OBS_VKCAPTURE = "1";
-
-          # Performance monitoring, hidden by default
           MANGOHUD = "1";
           MANGOHUD_CONFIGFILE = "${./MangoHud.conf}";
           VK_ADD_IMPLICIT_LAYER_PATH = lib.makeSearchPath "share/vulkan/implicit_layer.d" [
+            pkgs.obs-studio-plugins.obs-vkcapture
+            pkgs.mangohud
+          ];
 
           # Increase Mesa's shader cache capacity
           MESA_SHADER_CACHE_MAX_SIZE = "10G";
