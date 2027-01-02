@@ -113,23 +113,6 @@
         "type": "github"
       }
     },
-    "discord-phoenix-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797732000,
-        "narHash": "sha256-YfMorzGeRgDjQ/jnOajMx3n5LJRRy3NhvLZ1Qbk630Y=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "dba26c616c812554497f4491104157cf53fcd6fb",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "dba26c616c812554497f4491104157cf53fcd6fb",
-        "type": "github"
-      }
-    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -137,11 +120,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797949780,
-        "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
+        "lastModified": 1798698284,
+        "narHash": "sha256-QAeC6HlmUwsCD/99BMtaN+iAP7cKx+dgJThEjwyKbn0=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
+        "rev": "8eca3aab851775a085ffac33064f23d25af1ae5d",
         "type": "github"
       },
       "original": {
@@ -292,11 +275,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798695301,
-        "narHash": "sha256-YfBeT4CdAEkUje01VQ7o2Dh6HjBjTZp9ZTdnP77V2vE=",
+        "lastModified": 1798860677,
+        "narHash": "sha256-PzljBt1qR7UpsFUvVQ+uLumfq2l9E3u2UUe83In+6Nw=",
         "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "950154f9af0c7df2e1f54c1dcc77b8c2289507d9",
+        "rev": "1a4369e9aedd7a8ad66f4d9d58f3b9a875fc07f0",
         "type": "github"
       },
       "original": {
@@ -312,11 +295,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798625128,
-        "narHash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI=",
+        "lastModified": 1798844895,
+        "narHash": "sha256-AX4vn5rMy4MipHmAkZz9Y3eNPwiY9rtiqIqWpJbHh/w=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
+        "rev": "86e4c5e574927bbf1f3355718c720b2e6d722a6a",
         "type": "github"
       },
       "original": {
@@ -353,11 +336,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798219779,
-        "narHash": "sha256-d7jyohcj0hvMImn9MSUqrJhCR5WQqxcEyjWcLnApLFM=",
+        "lastModified": 1798839778,
+        "narHash": "sha256-BG+TqGo3BOGtP4AaA4nQCFXP0zjVoTBaLzAl9cPu188=",
         "owner": "utensils",
         "repo": "mcp-nixos",
-        "rev": "e100dba6e3114d1bc7a304c6eaa676c19d94ba84",
+        "rev": "76066fdae89e2fc85c795fc97267f764cb86daa8",
         "type": "github"
       },
       "original": {
@@ -430,11 +413,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1798585937,
-        "narHash": "sha256-LNNNUudYrY2Rjkjh9I+2lI4ZL5zYsYkN26Wcy152fX0=",
-        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
+        "lastModified": 1798707818,
+        "narHash": "sha256-wDYkOXinAmxiP+XXK+yBhn0Yn+BRPeLc7QjO4YCl/7E=",
+        "rev": "11059ad89cac3bcc4be50a035eeceb52e0545eec",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1155246.0a961f2ba865/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1156132.11059ad89cac/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -454,11 +437,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798135265,
-        "narHash": "sha256-uTIfo79e1ztgiyf5ekG7+23Iu6dywjCWcpnGYKVCt44=",
+        "lastModified": 1798779071,
+        "narHash": "sha256-zdXvhwvY1/Vv1sCCD9ialQ8ch2ESNFw7N45RUJZoZ2o=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "1251378e8278fd4f9ef95b6feab7dfb4945c1a82",
+        "rev": "47ea9d5cf85ca506dd370612ea461fb8d2e76972",
         "type": "github"
       },
       "original": {
@@ -520,7 +503,6 @@
     "root": {
       "inputs": {
         "artcraft": "artcraft",
-        "discord-phoenix-src": "discord-phoenix-src",
         "disko": "disko",
         "flake-parts": "flake-parts",
         "hermes-agent": "hermes-agent",
@@ -573,11 +555,11 @@
         "tinted-zed": "tinted-zed"
       },
       "locked": {
-        "lastModified": 1798667930,
-        "narHash": "sha256-D1ImdEZeEo4JKvNAq8fOH1mJ2DId03C7IizuLaQ15HE=",
+        "lastModified": 1798832451,
+        "narHash": "sha256-GAGyk1V+HICNOTTehsgzui7J4S6xGE3IhE05MZ164hg=",
         "owner": "danth",
         "repo": "stylix",
-        "rev": "49808b874996eaaa83cf252f04768272180b78d6",
+        "rev": "4da0388198620721f0ea4df2f6a92e2869edf1df",
         "type": "github"
       },
       "original": {
