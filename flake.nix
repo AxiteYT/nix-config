@@ -6,12 +6,6 @@
     nixpkgs.url = "nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "nixpkgs/nixos-25.11";
 
-    # Use the Phoenix recipe from nixpkgs PR #600743 until it reaches unstable.
-    discord-phoenix-src = {
-      url = "github:NixOS/nixpkgs/dba26c616c812554497f4491104157cf53fcd6fb";
-      flake = false;
-    };
-
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
